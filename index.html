@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aphrodite Lyrics Interactive</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  background: linear-gradient(-45deg, #ff0080, #ff8c00, #00ffff, #ff00ff);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+#lyrics {
+  font-size: 28px;
+  font-weight: bold;
+  color: white;
+  text-align: center;
+  max-width: 90%;
+  line-height: 1.5;
+  opacity: 0;
+  transition: opacity 1s ease;
+  text-shadow: 0 0 15px #fff,
+               0 0 30px #ff00ff,
+               0 0 45px #00ffff;
+  margin-bottom: 20px;
+}
+
+button {
+  font-size: 20px;
+  padding: 10px 25px;
+  margin: 5px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+
+#ok { background: #00ff00; color: black; }
+#cancel { background: #ff0000; color: white; }
+
+button:hover {
+  box-shadow: 0 0 20px rgba(255,255,255,0.8);
+}
+</style>
+</head>
+<body>
+
+<div id="lyrics">Loading...</div>
+
+<audio id="bgMusic" src="apphrodite.mp3" loop></audio>
+
+<div>
+  <button id="ok">OK</button>
+  <button id="cancel">Cancel</button>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const stanzas = [
+    "I see the galaxies when I look in your eyes and I",
+    "I see the galaxies when I look in your eyes and I",
+    "Can't speak no I",
+    "Can't speak at all",
+    "I swear to Zeus you're Aphrodite in disguise",
+    "Don't think that you can hide it from me",
+    "Every move you make shines brighter than the stars",
+    "Nothing can compare to the way you steal my heart"
+  ];
+
+  let i = 0;
+  const box = document.getElementById("lyrics");
+  const okBtn = document.getElementById("ok");
+  const cancelBtn = document.getElementById("cancel");
+  const music = document.getElementById("bgMusic");
+
+  // Start music
+  music.play().catch(() => { 
+    console.log("Mobile autoplay requires first user interaction."); 
+  });
+
+  // Show first stanza after 1 second
+  setTimeout(() => { showStanza(i); }, 1000);
+
+  function showStanza(index) {
+    box.style.opacity = 0;
+    setTimeout(() => {
+      box.innerText = stanzas[index];
+      box.style.opacity = 1;
+    }, 300);
+  }
+
+  okBtn.addEventListener("click", function() {
+    music.play();
+    if (i < stanzas.length - 1) { i++; showStanza(i); }
+  });
+
+  cancelBtn.addEventListener("click", function() {
+    music.play();
+    if (i > 0) { i--; showStanza(i); }
+  });
+});
+</script>
+
+</body>
+</html>
